@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shoe Verification</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="page-header">
+      <h1>Shoe Product Verification</h1>
+      <p>Scan the item to show the product details and verify authenticity.</p>
+    </header>
+
+    <div class="page-grid">
+      <section class="qr-panel">
+        <h2>In QR Code</h2>
+        <div class="qr-card">
+          <img id="qrImage" src="qr-code.svg" alt="QR code" class="qr-image" onerror="this.src='qr-code.svg'" />
+          <div class="qr-label">QR Product Link</div>
+        </div>
+
+        <div class="qr-note">
+          <p>QR code contains a simple reference like:</p>
+          <code>https://verify-product.com/product/101</code>
+        </div>
+
+        <div class="scan-panel">
+          <label for="qrData">QR code data</label>
+          <input type="text" id="qrData" placeholder="https://verify-product.com/product/101">
+
+          <div class="scan-actions">
+            <button type="button" onclick="scanProduct()">Scan Product</button>
+            <button type="button" onclick="fillSampleQr()">Use sample QR</button>
+          </div>
+        </div>
+
+        <div id="scanStatus" class="scan-status">Ready to scan a product.</div>
+      </section>
+
+      <section class="verify-panel">
+        <h2>Verification Result</h2>
+
+        <div class="verify-card">
+          <div class="form-row">
+            <label for="pid">Enter Shoe ID</label>
+            <input type="text" id="pid" placeholder="101">
+          </div>
+
+          <div class="form-row">
+            <label for="contractAddress">Deployed Contract Address</label>
+            <input type="text" id="contractAddress" placeholder="0x...">
+            <small>Paste the exact Sepolia contract address from Remix.</small>
+          </div>
+
+          <div class="verify-actions">
+            <button type="button" onclick="verify()">Verify Shoe</button>
+            <button id="toggleDetailsBtn" type="button" onclick="toggleDetails()" style="display:none">Hide Details</button>
+          </div>
+        </div>
+
+        <div id="result" class="result-card">
+          <p class="result-message">Scanned link shows product details retrieved from the blockchain.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
